@@ -335,8 +335,8 @@ export default function GatheringScheduler() {
         <div className="max-w-4xl mx-auto space-y-6">
           {/* 标题 */}
           <div className="text-center space-y-2">
-            <h1 className="text-3xl font-bold text-gray-900">国庆聚会时间登记工具</h1>
-            <p className="text-gray-600">与朋友们一起登记时间安排，找到最佳聚会时间</p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">国庆聚会时间登记工具</h1>
+            <p className="text-gray-600 text-sm sm:text-base">与朋友们一起登记时间安排，找到最佳聚会时间</p>
           </div>
 
           <GroupManager 
@@ -353,11 +353,11 @@ export default function GatheringScheduler() {
       <div className="max-w-7xl mx-auto space-y-6">
         {/* 标题和帮助 */}
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-4">
-            <h1 className="text-3xl font-bold text-gray-900">国庆聚会时间登记工具</h1>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">国庆聚会时间登记工具</h1>
             <HelpDialog />
           </div>
-          <p className="text-gray-600">登记2025年10月1日至10月7日期间的忙碌时间，找到大家的共同空闲时间</p>
+          <p className="text-gray-600 text-sm sm:text-base">登记2025年10月1日至10月7日期间的忙碌时间，找到大家的共同空闲时间</p>
         </div>
 
         {/* 群组信息 */}
@@ -395,7 +395,7 @@ export default function GatheringScheduler() {
               <div className="space-y-6">
                 {dateConfigs.map(dateConfig => (
                   <div key={dateConfig.date} className="space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <h3 className="font-semibold text-gray-900">{dateConfig.display}</h3>
                         <Badge variant="outline" className="text-xs">
@@ -404,7 +404,7 @@ export default function GatheringScheduler() {
                       </div>
                       
                       {/* 快捷选择按钮 */}
-                      <div className="flex gap-1">
+                      <div className="flex gap-1 justify-center sm:justify-end">
                         <Button
                           variant="outline"
                           size="sm"
@@ -432,7 +432,7 @@ export default function GatheringScheduler() {
                       </div>
                     </div>
                     
-                    <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-2">
+                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-12 gap-2">
                       {hours.map(hour => {
                         const currentPerson = people.find(p => p.id === currentPersonId);
                         const isSelected = currentPerson?.busySlots.some(
@@ -459,12 +459,12 @@ export default function GatheringScheduler() {
               </div>
 
               {/* 操作按钮 */}
-              <div className="flex gap-3 mt-6 pt-6 border-t">
+              <div className="flex flex-col sm:flex-row gap-3 mt-6 pt-6 border-t">
                 <Button
                   variant="outline"
                   onClick={clearCurrentPersonSchedule}
                   disabled={isLoading}
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 justify-center"
                 >
                   <Trash2 className="h-4 w-4" />
                   清空当前
@@ -473,7 +473,7 @@ export default function GatheringScheduler() {
                   variant="outline"
                   onClick={resetAllSchedules}
                   disabled={isLoading}
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 justify-center"
                 >
                   <RotateCcw className="h-4 w-4" />
                   重置全部
@@ -508,7 +508,7 @@ export default function GatheringScheduler() {
                 <p className="text-green-700 font-medium">
                   找到 {freeTimeSlots.length} 个共同空闲时间段，适合安排聚会：
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {freeTimeSlots.map((slot, index) => (
                     <div
                       key={`${slot.date}-${slot.hour}`}

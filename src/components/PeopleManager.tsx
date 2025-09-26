@@ -127,14 +127,14 @@ export default function PeopleManager({
   return (
     <Card className="bg-white/80 backdrop-blur-sm border-indigo-200">
       <CardHeader>
-        <CardTitle className="flex items-center justify-between">
+        <CardTitle className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-2">
             <User className="h-5 w-5 text-indigo-600" />
             人员管理
           </div>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700">
+              <Button size="sm" className="bg-indigo-600 hover:bg-indigo-700 w-full sm:w-auto">
                 <Plus className="h-4 w-4 mr-1" />
                 添加人员
               </Button>
@@ -157,7 +157,7 @@ export default function PeopleManager({
                     }}
                   />
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <Button
                     onClick={handleAddPerson}
                     disabled={isLoading || !newPersonName.trim()}
@@ -168,6 +168,7 @@ export default function PeopleManager({
                   <Button
                     variant="outline"
                     onClick={() => setIsAddDialogOpen(false)}
+                    className="flex-1 sm:flex-none"
                   >
                     取消
                   </Button>
@@ -250,7 +251,7 @@ export default function PeopleManager({
                   </div>
                   
                   {editingPersonId !== person.id && (
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 flex-shrink-0">
                       <Button
                         size="sm"
                         variant="ghost"
@@ -259,6 +260,7 @@ export default function PeopleManager({
                           startEditing(person.id, person.name);
                         }}
                         disabled={isLoading}
+                        className="h-8 w-8 p-0"
                       >
                         <Edit2 className="h-4 w-4 text-gray-600" />
                       </Button>
@@ -271,6 +273,7 @@ export default function PeopleManager({
                         }}
                         disabled={isLoading || people.length <= 1}
                         title={people.length <= 1 ? '至少需要保留一个人员' : '删除人员'}
+                        className="h-8 w-8 p-0"
                       >
                         <Trash2 className="h-4 w-4 text-red-600" />
                       </Button>

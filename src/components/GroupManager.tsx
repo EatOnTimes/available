@@ -87,24 +87,6 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
     }
   };
 
-  // 生成分享链接
-  const getShareLink = () => {
-    if (!currentGroup) return '';
-    const baseUrl = window.location.origin + window.location.pathname;
-    return `${baseUrl}?invite=${currentGroup.invite_code}`;
-  };
-
-  // 复制分享链接
-  const handleCopyShareLink = async () => {
-    const shareLink = getShareLink();
-    try {
-      await navigator.clipboard.writeText(shareLink);
-      toast.success('分享链接已复制到剪贴板');
-    } catch (error) {
-      toast.error('复制失败，请手动复制');
-    }
-  };
-
   if (currentGroup) {
     return (
       <Card className="bg-white/80 backdrop-blur-sm border-indigo-200">
@@ -115,19 +97,19 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h3 className="font-semibold text-gray-900">{currentGroup.name}</h3>
               <p className="text-sm text-gray-600">
                 邀请码: <Badge variant="secondary" className="ml-1">{currentGroup.invite_code}</Badge>
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleCopyInviteCode}
-                className="flex items-center gap-1"
+                className="flex items-center gap-1 justify-center"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? '已复制' : '复制邀请码'}
@@ -135,8 +117,8 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handleCopyShareLink}
-                className="flex items-center gap-1"
+                disabled
+                className="flex items-center gap-1 justify-center text-gray-400 cursor-not-allowed"
               >
                 <Share2 className="h-4 w-4" />
                 分享链接
@@ -146,7 +128,7 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
           
           <div className="bg-blue-50 p-3 rounded-lg">
             <p className="text-sm text-blue-800">
-              <strong>邀请朋友：</strong>分享邀请码 <code className="bg-blue-100 px-1 rounded">{currentGroup.invite_code}</code> 或分享链接给朋友，他们就可以加入这个群组一起登记时间了！
+              <strong>邀请朋友：</strong>分享邀请码 <code className="bg-blue-100 px-1 rounded">{currentGroup.invite_code}</code> 给朋友，他们就可以加入这个群组一起登记时间了！
             </p>
           </div>
         </CardContent>
@@ -167,10 +149,10 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
           创建新群组或加入现有群组，与朋友们一起登记时间安排。
         </p>
         
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="flex-1 bg-indigo-600 hover:bg-indigo-700">
+              <Button className="flex-1 bg-indigo-600 hover:bg-indigo-700 justify-center">
                 <Plus className="h-4 w-4 mr-2" />
                 创建群组
               </Button>
@@ -190,7 +172,7 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
                     maxLength={50}
                   />
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <Button
                     onClick={handleCreateGroup}
                     disabled={isLoading || !groupName.trim()}
@@ -201,6 +183,7 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
                   <Button
                     variant="outline"
                     onClick={() => setIsCreateDialogOpen(false)}
+                    className="flex-1 sm:flex-none"
                   >
                     取消
                   </Button>
@@ -211,7 +194,7 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
 
           <Dialog open={isJoinDialogOpen} onOpenChange={setIsJoinDialogOpen}>
             <DialogTrigger asChild>
-              <Button variant="outline" className="flex-1">
+              <Button variant="outline" className="flex-1 justify-center">
                 <Users className="h-4 w-4 mr-2" />
                 加入群组
               </Button>
@@ -234,7 +217,7 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
                     请输入朋友分享给你的6位邀请码
                   </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <Button
                     onClick={handleJoinGroup}
                     disabled={isLoading || !inviteCode.trim()}
@@ -245,6 +228,7 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
                   <Button
                     variant="outline"
                     onClick={() => setIsJoinDialogOpen(false)}
+                    className="flex-1 sm:flex-none"
                   >
                     取消
                   </Button>
