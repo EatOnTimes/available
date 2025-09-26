@@ -168,7 +168,7 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
                     id="groupName"
                     value={groupName}
                     onChange={(e) => setGroupName(e.target.value)}
-                    placeholder="例如：国庆聚会安排"
+                    placeholder="例如：聚会活动安排"
                     maxLength={50}
                   />
                 </div>

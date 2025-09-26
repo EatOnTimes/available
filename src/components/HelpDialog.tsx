@@ -18,7 +18,7 @@ const HelpDialog = () => {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <HelpCircle className="h-5 w-5 text-indigo-600" />
-            使用说明
+            有空么 - 使用说明
           </DialogTitle>
         </DialogHeader>
         
@@ -67,7 +67,7 @@ const HelpDialog = () => {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">3. 标记忙碌时间</h3>
                 <p className="text-sm text-gray-600 mb-2">
-                  为选中的人员标记2025年10月1日至10月7日期间的忙碌时间（09:00-22:00）：
+                  为选中的人员标记聚会活动期间的忙碌时间（09:00-22:00）：
                 </p>
                 <ul className="text-sm text-gray-600 space-y-1 ml-4">
                   <li>• 点击时间格子标记为忙碌（变红色）</li>
