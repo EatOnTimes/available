@@ -1,4 +1,4 @@
-import SamplePage from './pages/SamplePage';
+import GatheringScheduler from './pages/GatheringScheduler';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -10,9 +10,9 @@ interface RouteConfig {
 
 const routes: RouteConfig[] = [
   {
-    name: '示例页面',
+    name: '国庆聚会时间登记',
     path: '/',
-    element: <SamplePage />
+    element: <GatheringScheduler />
   }
 ];
 
