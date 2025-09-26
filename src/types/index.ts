@@ -14,7 +14,7 @@ export interface TimeSlot {
 
 // 人员类型定义
 export interface Person {
-  id: number;
+  id: string;
   name: string;
   busySlots: TimeSlot[];
 }
@@ -32,4 +32,27 @@ export interface DateConfig {
   date: string;
   display: string;
   dayOfWeek: string;
+}
+
+// 数据库类型定义
+export interface Group {
+  id: string;
+  invite_code: string;
+  name: string;
+  created_at: string;
+}
+
+export interface DbPerson {
+  id: string;
+  group_id: string;
+  name: string;
+  created_at: string;
+}
+
+export interface DbTimeSlot {
+  id: string;
+  person_id: string;
+  date: string;
+  hour: number;
+  created_at: string;
 }
