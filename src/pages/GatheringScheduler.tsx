@@ -21,8 +21,8 @@ const GatheringScheduler = () => {
     { date: '2025-10-07', display: '10月7日', dayOfWeek: '周二' },
   ];
 
-  // 24小时时间配置
-  const hours = Array.from({ length: 24 }, (_, i) => i);
+  // 合理的聚会时间配置 (09:00-22:00)
+  const hours = Array.from({ length: 14 }, (_, i) => i + 9);
 
   // 初始化4个人的数据
   const [people, setPeople] = useState<Person[]>([
@@ -146,7 +146,8 @@ const GatheringScheduler = () => {
     if (!currentPerson) return;
 
     // 检查这个时间段是否已经全部被标记
-    const hoursInRange = Array.from({ length: endHour - startHour + 1 }, (_, i) => startHour + i);
+    const hoursInRange = Array.from({ length: endHour - startHour + 1 }, (_, i) => startHour + i)
+      .filter(hour => hour >= 9 && hour <= 22); // 只包含合理时间范围内的小时
     const allMarked = hoursInRange.every(hour => 
       currentPerson.busySlots.some(slot => slot.date === date && slot.hour === hour)
     );
@@ -301,9 +302,9 @@ const GatheringScheduler = () => {
                 </CardTitle>
                 <p className="text-sm text-gray-600">
                   点击时间格子标记为忙碌（红色），再次点击取消标记。快捷操作：
-                  <span className="ml-2 text-indigo-600 font-medium">上午(6-12)</span>、
+                  <span className="ml-2 text-indigo-600 font-medium">上午(9-12)</span>、
                   <span className="text-indigo-600 font-medium">下午(12-18)</span>、
-                  <span className="text-indigo-600 font-medium">晚上(18-24)</span>
+                  <span className="text-indigo-600 font-medium">晚上(18-22)</span>
                 </p>
               </CardHeader>
               <CardContent>
@@ -325,7 +326,7 @@ const GatheringScheduler = () => {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => toggleDaySlots(dateConfig.date, 6, 11)}
+                            onClick={() => toggleDaySlots(dateConfig.date, 9, 12)}
                             className="text-xs px-2 py-1 h-6"
                           >
                             上午
@@ -341,7 +342,7 @@ const GatheringScheduler = () => {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => toggleDaySlots(dateConfig.date, 18, 23)}
+                            onClick={() => toggleDaySlots(dateConfig.date, 18, 22)}
                             className="text-xs px-2 py-1 h-6"
                           >
                             晚上

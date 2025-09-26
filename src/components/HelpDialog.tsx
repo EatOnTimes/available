@@ -48,12 +48,12 @@ const HelpDialog = () => {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">2. 标记忙碌时间</h3>
                 <p className="text-sm text-gray-600 mb-2">
-                  为当前选中的人员标记2025年10月1日至10月7日期间的忙碌时间：
+                  为当前选中的人员标记2025年10月1日至10月7日期间的忙碌时间（09:00-22:00）：
                 </p>
                 <ul className="text-sm text-gray-600 space-y-1 ml-4">
                   <li>• 点击时间格子标记为忙碌（变红色）</li>
                   <li>• 再次点击可取消标记</li>
-                  <li>• 使用快捷按钮：上午(6-12)、下午(12-18)、晚上(18-24)</li>
+                  <li>• 使用快捷按钮：上午(9-12)、下午(12-18)、晚上(18-22)</li>
                   <li>• 可以使用"清空当前"按钮清除当前人员的所有安排</li>
                 </ul>
               </div>
@@ -84,7 +84,7 @@ const HelpDialog = () => {
                 <h3 className="font-semibold text-gray-900 mb-2">4. 实用功能</h3>
                 <ul className="text-sm text-gray-600 space-y-1 ml-4">
                   <li>• <strong>编辑姓名</strong>：鼠标悬停在人员按钮上，点击编辑图标</li>
-                  <li>• <strong>快捷选择</strong>：使用上午/下午/晚上按钮批量选择时间段</li>
+                  <li>• <strong>快捷选择</strong>：使用上午(9-12)/下午(12-18)/晚上(18-22)按钮批量选择时间段</li>
                   <li>• <strong>清空当前</strong>：清除当前人员的所有时间安排</li>
                   <li>• <strong>重置全部</strong>：清除所有人员的时间安排</li>
                   <li>• <strong>登记进度</strong>：查看每个人的登记状态</li>
@@ -99,7 +99,7 @@ const HelpDialog = () => {
               <li>• 建议每个人都登记完整的忙碌时间后再查看结果</li>
               <li>• 可以让每个人轮流使用这个工具登记自己的时间</li>
               <li>• 如果没有找到合适的共同空闲时间，可以调整个人安排</li>
-              <li>• 时间精度为1小时，请根据实际情况灵活安排</li>
+              <li>• 时间范围为09:00-22:00，避开了不适合聚会的凌晨和早晨时段</li>
             </ul>
           </div>
         </div>
