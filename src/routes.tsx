@@ -10,7 +10,7 @@ interface RouteConfig {
 
 const routes: RouteConfig[] = [
   {
-    name: '国庆聚会时间登记',
+    name: '有空么 - 聚会活动时间登记',
     path: '/',
     element: <GatheringScheduler />
   }

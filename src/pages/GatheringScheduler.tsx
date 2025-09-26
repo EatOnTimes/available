@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -9,27 +9,45 @@ import GroupManager from '@/components/GroupManager';
 import PeopleManager from '@/components/PeopleManager';
 import HelpDialog from '@/components/HelpDialog';
 import { toast } from 'sonner';
+import { format, eachDayOfInterval, parseISO } from 'date-fns';
+import { zhCN } from 'date-fns/locale';
 
 export default function GatheringScheduler() {
-  // 日期配置
-  const dateConfigs: DateConfig[] = [
-    { date: '2025-10-01', display: '10月1日', dayOfWeek: '周三' },
-    { date: '2025-10-02', display: '10月2日', dayOfWeek: '周四' },
-    { date: '2025-10-03', display: '10月3日', dayOfWeek: '周五' },
-    { date: '2025-10-04', display: '10月4日', dayOfWeek: '周六' },
-    { date: '2025-10-05', display: '10月5日', dayOfWeek: '周日' },
-    { date: '2025-10-06', display: '10月6日', dayOfWeek: '周一' },
-    { date: '2025-10-07', display: '10月7日', dayOfWeek: '周二' },
-  ];
-
-  // 合理的聚会时间配置 (09:00-22:00)
-  const hours = Array.from({ length: 14 }, (_, i) => i + 9);
-
   // 状态管理
   const [currentGroup, setCurrentGroup] = useState<Group | null>(null);
   const [people, setPeople] = useState<Person[]>([]);
   const [currentPersonId, setCurrentPersonId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  // 动态生成日期配置
+  const dateConfigs: DateConfig[] = useMemo(() => {
+    if (!currentGroup) {
+      // 默认日期配置（国庆节）
+      return [
+        { date: '2025-10-01', display: '10月1日', dayOfWeek: '周三' },
+        { date: '2025-10-02', display: '10月2日', dayOfWeek: '周四' },
+        { date: '2025-10-03', display: '10月3日', dayOfWeek: '周五' },
+        { date: '2025-10-04', display: '10月4日', dayOfWeek: '周六' },
+        { date: '2025-10-05', display: '10月5日', dayOfWeek: '周日' },
+        { date: '2025-10-06', display: '10月6日', dayOfWeek: '周一' },
+        { date: '2025-10-07', display: '10月7日', dayOfWeek: '周二' },
+      ];
+    }
+
+    // 根据群组的日期范围生成配置
+    const startDate = parseISO(currentGroup.start_date);
+    const endDate = parseISO(currentGroup.end_date);
+    const dates = eachDayOfInterval({ start: startDate, end: endDate });
+
+    return dates.map(date => ({
+      date: format(date, 'yyyy-MM-dd'),
+      display: format(date, 'MM月dd日', { locale: zhCN }),
+      dayOfWeek: format(date, 'EEEE', { locale: zhCN })
+    }));
+  }, [currentGroup]);
+
+  // 合理的聚会时间配置 (09:00-22:00)
+  const hours = Array.from({ length: 14 }, (_, i) => i + 9);
 
   // 初始化 - 检查URL参数中的邀请码
   useEffect(() => {

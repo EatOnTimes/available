@@ -5,10 +5,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Users, Plus, Share2, Copy, Check } from 'lucide-react';
+import { DatePicker } from '@/components/ui/date-picker';
+import { Users, Plus, Share2, Copy, Check, Calendar } from 'lucide-react';
 import { groupApi } from '@/db/api';
 import { Group } from '@/types';
 import { toast } from 'sonner';
+import { format } from 'date-fns';
+import { zhCN } from 'date-fns/locale';
 
 interface GroupManagerProps {
   currentGroup: Group | null;
@@ -19,6 +22,8 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [isJoinDialogOpen, setIsJoinDialogOpen] = useState(false);
   const [groupName, setGroupName] = useState('');
+  const [startDate, setStartDate] = useState<Date>();
+  const [endDate, setEndDate] = useState<Date>();
   const [inviteCode, setInviteCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -30,13 +35,28 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
       return;
     }
 
+    if (!startDate || !endDate) {
+      toast.error('请选择开始和结束日期');
+      return;
+    }
+
+    if (endDate < startDate) {
+      toast.error('结束日期不能早于开始日期');
+      return;
+    }
+
     setIsLoading(true);
     try {
-      const group = await groupApi.createGroup(groupName.trim());
+      const startDateStr = format(startDate, 'yyyy-MM-dd');
+      const endDateStr = format(endDate, 'yyyy-MM-dd');
+      
+      const group = await groupApi.createGroup(groupName.trim(), startDateStr, endDateStr);
       if (group) {
         onGroupChange(group);
         setIsCreateDialogOpen(false);
         setGroupName('');
+        setStartDate(undefined);
+        setEndDate(undefined);
         toast.success('群组创建成功！');
       }
     } catch (error) {
@@ -100,9 +120,15 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h3 className="font-semibold text-gray-900">{currentGroup.name}</h3>
-              <p className="text-sm text-gray-600">
-                邀请码: <Badge variant="secondary" className="ml-1">{currentGroup.invite_code}</Badge>
-              </p>
+              <div className="flex flex-col gap-1">
+                <p className="text-sm text-gray-600">
+                  邀请码: <Badge variant="secondary" className="ml-1">{currentGroup.invite_code}</Badge>
+                </p>
+                <p className="text-sm text-gray-600 flex items-center gap-1">
+                  <Calendar className="h-3 w-3" />
+                  {format(new Date(currentGroup.start_date), 'yyyy年MM月dd日', { locale: zhCN })} 至 {format(new Date(currentGroup.end_date), 'yyyy年MM月dd日', { locale: zhCN })}
+                </p>
+              </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <Button
@@ -172,17 +198,48 @@ export default function GroupManager({ currentGroup, onGroupChange }: GroupManag
                     maxLength={50}
                   />
                 </div>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <Label>开始日期</Label>
+                    <DatePicker
+                      date={startDate}
+                      onDateChange={setStartDate}
+                      placeholder="选择开始日期"
+                    />
+                  </div>
+                  <div>
+                    <Label>结束日期</Label>
+                    <DatePicker
+                      date={endDate}
+                      onDateChange={setEndDate}
+                      placeholder="选择结束日期"
+                    />
+                  </div>
+                </div>
+                
+                <div className="bg-blue-50 p-3 rounded-lg">
+                  <p className="text-sm text-blue-800">
+                    <strong>提示：</strong>选择聚会活动的时间范围，群组内所有成员将在此时间段内登记各自的忙碌时间。
+                  </p>
+                </div>
+                
                 <div className="flex flex-col sm:flex-row gap-2">
                   <Button
                     onClick={handleCreateGroup}
-                    disabled={isLoading || !groupName.trim()}
+                    disabled={isLoading || !groupName.trim() || !startDate || !endDate}
                     className="flex-1"
                   >
                     {isLoading ? '创建中...' : '创建群组'}
                   </Button>
                   <Button
                     variant="outline"
-                    onClick={() => setIsCreateDialogOpen(false)}
+                    onClick={() => {
+                      setIsCreateDialogOpen(false);
+                      setGroupName('');
+                      setStartDate(undefined);
+                      setEndDate(undefined);
+                    }}
                     className="flex-1 sm:flex-none"
                   >
                     取消

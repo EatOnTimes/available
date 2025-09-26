@@ -39,6 +39,8 @@ export interface Group {
   id: string;
   invite_code: string;
   name: string;
+  start_date: string; // YYYY-MM-DD 格式
+  end_date: string;   // YYYY-MM-DD 格式
   created_at: string;
 }
 

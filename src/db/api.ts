@@ -4,7 +4,7 @@ import { Group, DbPerson, DbTimeSlot } from '@/types';
 // 群组相关API
 export const groupApi = {
   // 创建新群组
-  async createGroup(name: string): Promise<Group | null> {
+  async createGroup(name: string, startDate: string, endDate: string): Promise<Group | null> {
     let inviteCode = '';
     let attempts = 0;
     const maxAttempts = 10;
@@ -33,7 +33,12 @@ export const groupApi = {
 
     const { data, error } = await supabase
       .from('groups')
-      .insert({ name, invite_code: inviteCode })
+      .insert({ 
+        name, 
+        invite_code: inviteCode,
+        start_date: startDate,
+        end_date: endDate
+      })
       .select()
       .order('id', { ascending: true })
       .limit(1);
