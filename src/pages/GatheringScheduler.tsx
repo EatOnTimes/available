@@ -375,7 +375,13 @@ export default function GatheringScheduler() {
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">有空么</h1>
             <HelpDialog />
           </div>
-          <p className="text-gray-600 text-sm sm:text-base">聚会活动时间登记工具，登记2025年10月1日至10月7日期间的忙碌时间，找到大家的共同空闲时间</p>
+          <p className="text-gray-600 text-sm sm:text-base">
+            {currentGroup ? (
+              `聚会活动时间登记工具，登记${format(parseISO(currentGroup.start_date), 'yyyy年MM月dd日', { locale: zhCN })}至${format(parseISO(currentGroup.end_date), 'yyyy年MM月dd日', { locale: zhCN })}期间的忙碌时间，找到大家的共同空闲时间`
+            ) : (
+              '聚会活动时间登记工具，与朋友们一起登记时间安排，找到最佳聚会时间'
+            )}
+          </p>
         </div>
 
         {/* 群组信息 */}
